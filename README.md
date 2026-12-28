@@ -2,7 +2,7 @@
 
 An agent skill for unslopping AI-generated ("vibecoded") dashboards and private web UIs.
 
-`unslop-ui` gives Cursor, Claude Code, and other coding agents a repeatable polish pass: a warm-neutral surface hierarchy, a strict 4px/8px grid rhythm, sentence-case typography, tree-line nested navigation, single-KPI hero cards, and three-zone grouped tray cards. Use it when an interface already works but looks generic, cramped, uneven, or noisy.
+`unslop-ui` gives Cursor, Claude Code, and other coding agents a repeatable polish pass: a warm-neutral surface hierarchy, a strict 4px/8px grid rhythm, sentence-case typography, tree-line nested navigation, single-KPI hero cards, three-zone grouped tray cards, and purposeful motion and micro-interactions. Use it when an interface already works but looks generic, cramped, uneven, or noisy.
 
 ## What it covers
 
@@ -12,6 +12,7 @@ An agent skill for unslopping AI-generated ("vibecoded") dashboards and private 
 - Tree-line nested nav, soft active pills, and plain right-aligned counts
 - One hero metric per KPI card, with top-right delta pills
 - Grouped tray cards with a predictable three-zone anatomy
+- Purposeful motion and micro-interactions: staggered entrances, self-drawing charts, hover spotlights, morphing table actions, and live chart scrubbing
 
 The full rules, design tokens, and audit checklist live in [`SKILL.md`](./SKILL.md).
 

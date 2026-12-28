@@ -87,7 +87,24 @@ AI-generated UIs almost always fail on inconsistent padding (`8px`, `12px`, `16p
   2. **Body:** Clear item title (`Rent of October`) + bold tabular value (`$1,250.00`).
   3. **Footer:** Separated by a hairline `1px` top border, holding muted metadata (icon + due date left, status date right).
 
-## 6. Unslopping Audit Checklist (Run Before Finishing)
+## 6. Motion & Micro-Interactions
+
+Motion should clarify state changes and draw attention where restrained color leaves the viewport calm. Keep transitions fast, purposeful, and physics-clean (`180ms–320ms`, `cubic-bezier(0.22, 1, 0.36, 1)`) and always respect `prefers-reduced-motion: reduce`.
+
+### Page & Widget Entrances
+- **Staggered slide-up + fade-in:** When switching routes or tabs, enter main widgets with a subtle upward translate (`8px–12px` -> `0`) and opacity fade (`0` -> `1`), staggered by `35ms–50ms` per card so the layout feels snappy without sluggish waits.
+
+### Chart & Data-Viz Choreography
+- **Self-drawing strokes & axis growth:** Animate line/area paths left-to-right (`stroke-dashoffset`), grow vertical/diverging bars cleanly from the zero baseline, and layer stacked areas bottom-up.
+- **Count-up hero figures & gauges:** Animate circular progress strokes and headline KPIs (`92%`, `$24,580`) with a brief ease-out count-up (`400ms–600ms`) on first view or filter change.
+- **Cascading matrix & dot-grid waves:** For dense pill grids, issue heatmaps, or dot-matrix sparklines, populate columns in a quick left-to-right wave (`15ms–25ms` per column).
+
+### High-Craft Hover & Filter Feedback
+- **Spotlight on hover:** Hovering a chart bar, matrix square, or waterfall segment darkens/focuses the active mark, gently dims sibling marks (`opacity: 0.35–0.5`), and attaches a crisp floating tooltip with a directional pointer and exact tabular figures.
+- **Morphing row actions:** In data tables, keep row actions quiet by default (subtle light-gray button like `Draft fix`) and morph the hovered row's button into a high-contrast primary state (`Fix ready` in `#18181B` with white text) so the table stays visually calm until inspected.
+- **Interactive chart scrubbing & live filtering:** Support horizontal hover scrubbing across time-series previews that updates linked KPI numbers and fades contextual items in sync. When a filter changes, re-animate charts in place and dim non-matching series instead of snapping abruptly.
+
+## 7. Unslopping Audit Checklist (Run Before Finishing)
 
 Before finishing any UI refactor, verify every item:
 - [ ] All spacing values come from the 4px/8px scale; left edges align across header, hero, and body.
@@ -98,3 +115,5 @@ Before finishing any UI refactor, verify every item:
 - [ ] Status badges use soft tinted backgrounds (`6px` radius) rather than harsh saturated pills.
 - [ ] All numbers and amounts use `tabular-nums`.
 - [ ] Semantic color is reserved for meaning (category squircles, active chart points, status deltas), keeping 90%+ of the viewport calm neutral.
+- [ ] Route/tab switches and chart updates use purposeful, staggered micro-motion (180ms–320ms) with prefers-reduced-motion respected.
+- [ ] Interactive charts and tables spotlight the hovered element (dimming siblings, morphing quiet row actions into high-contrast buttons) with crisp tabular tooltips.
